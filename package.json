@@ -1,0 +1,52 @@
+{
+  "name": "leetcode-whisper-gemini",
+  "version": "2.0.0",
+  "description": "Chrome extension providing AI-driven hints on LeetCode problems using Gemini 2.0 Flash",
+  "scripts": {
+    "build": "npm run copy-files",
+    "copy-files": "mkdir -p dist && cp manifest.json dist/ && cp content.js dist/ && cp background.js dist/ && cp popup.html dist/ && cp popup.js dist/ && cp styles.css dist/ && mkdir -p dist/icons",
+    "dev": "npm run build && echo 'Development build complete. Load dist/ folder in Chrome Extensions.'",
+    "package": "npm run build && cd dist && zip -r ../leetcode-whisper-gemini-v2.0.0.zip .",
+    "clean": "rm -rf dist/ && rm -f *.zip"
+  },
+  "keywords": [
+    "chrome-extension",
+    "leetcode",
+    "ai",
+    "gemini",
+    "coding",
+    "hints",
+    "programming"
+  ],
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/leetcode-whisper-gemini"
+  },
+  "devDependencies": {
+    "archiver": "^5.3.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "extensionInfo": {
+    "permissions": [
+      "activeTab",
+      "storage",
+      "scripting",
+      "contextMenus",
+      "alarms"
+    ],
+    "hostPermissions": [
+      "https://leetcode.com/*",
+      "https://generativelanguage.googleapis.com/*"
+    ],
+    "contentSecurityPolicy": {
+      "extension_pages": "script-src 'self'; object-src 'self'"
+    }
+  }
+}
